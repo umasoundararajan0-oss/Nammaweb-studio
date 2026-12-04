@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serene Lotus Spa & Wellness | Chennai</title>
+    <style>
+        :root {
+            --primary: #2d5a4c;
+            --primary-dark: #1e3f35;
+            --accent: #c59b6d;
+            --bg-light: #f9f7f3;
+            --bg-white: #ffffff;
+            --text-dark: #2c3531;
+            --text-muted: #636e6a;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #1ebe5d;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--bg-white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .btn-nav {
+            background-color: var(--primary);
+            color: #fff !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+        }
+        .btn-nav:hover {
+            background-color: var(--primary-dark);
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 63, 53, 0.78), rgba(30, 63, 53, 0.78)), 
+                        url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 6rem 5%;
+        }
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #fff;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            color: #e8ecea;
+        }
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: #fff;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background-color: #b08659;
+            transform: translateY(-2px);
+        }
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: #fff;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-dark);
+            transform: translateY(-2px);
+        }
+        /* Section Common */
+        section {
+            padding: 4.5rem 5%;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .benefit-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            text-align: center;
+            border-top: 4px solid var(--accent);
+            transition: transform 0.3s;
+        }
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+        .benefit-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        /* Packages / Services */
+        .packages-section {
+            background-color: var(--bg-white);
+        }
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .package-card {
+            background: var(--bg-light);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .popular-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .package-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .package-body {
+            padding: 1.8rem;
+        }
+        .package-body h3 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin-bottom: 0.4rem;
+        }
+        .duration {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+        .package-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+        .price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+        .price-new {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .price-old {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+        }
+        .btn-book-card {
+            display: block;
+            text-align: center;
+            background-color: var(--primary);
+            color: #fff;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn-book-card:hover {
+            background-color: var(--primary-dark);
+        }
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .testimonial-card {
+            background: var(--bg-white);
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+        .stars {
+            color: #f5b301;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        .client-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+        /* Booking Form Section */
+        .booking-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+        }
+        .booking-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .booking-container h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container p {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #d1d8d5;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: var(--whatsapp);
+            color: #fff;
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: var(--whatsapp-dark);
+        }
+        /* Footer */
+        footer {
+            background-color: #162e27;
+            color: #cfd8d5;
+            text-align: center;
+            padding: 2.5rem 5%;
+            font-size: 0.9rem;
+        }
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav a:not(.btn-nav) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Serene <span>Lotus</span> Spa</div>
+        <nav>
+            <a href="#benefits">Benefits</a>
+            <a href="#packages">Packages</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#book" class="btn-nav">Book Now</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <span class="hero-badge">First-Time Visitor Offer: Flat 25% OFF</span>
+        <h1>Restore Your Body, Calm Your Mind & Rejuvenate Your Spirit</h1>
+        <p>Escape daily stress with authentic Ayurvedic, Aromatherapy, and Deep Tissue wellness rituals crafted by certified therapists.</p>
+        <div class="cta-group">
+            <a href="#packages" class="btn-primary">Explore Spa Packages</a>
+            <a href="https://wa.me/919876543210?text=Hi%20Serene%20Lotus%20Spa!%20I%20would%20like%20to%20claim%20the%2025%25%20off%20welcome%20offer%20and%20book%20a%20session." target="_blank" class="btn-whatsapp">Book via WhatsApp</a>
+        </div>
+    </section>
+
+    <section id="benefits">
+        <div class="section-title">
+            <h2>Why Regular Spa Therapy Transforms Your Health</h2>
+            <p>More than luxury—science-backed wellness benefits for busy professionals, homemakers, and active lifestyles.</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🧘‍♀️</div>
+                <h3>Deep Stress & Anxiety Relief</h3>
+                <p>Lowers cortisol levels and triggers endorphins, helping you unwind from work fatigue and mental burnout.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💆‍♂️</div>
+                <h3>Muscle Pain & Tension Release</h3>
+                <p>Targeted deep-tissue techniques ease stiff shoulders, lower back aches, and posture strain from long desk hours.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">✨</div>
+                <h3>Radiant Skin & Detoxification</h3>
+                <p>Natural herbal oils, steam therapy, and exfoliation unclog pores, boost blood flow, and restore a healthy glow.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">😴</div>
+                <h3>Restorative, Deeper Sleep</h3>
+                <p>Calms your nervous system and balances circadian rhythms so you wake up refreshed and energized.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💓</div>
+                <h3>Improved Blood Circulation</h3>
+                <p>Stimulates lymphatic drainage and oxygen delivery throughout the body, boosting immunity and recovery.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌿</div>
+                <h3>100% Pure Herbal & Essential Oils</h3>
+                <p>Chemical-free, skin-safe Ayurvedic extracts and cold-pressed aromatherapy blends tailored to your body type.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages" class="packages-section">
+        <div class="section-title">
+            <h2>Signature Spa & Wellness Packages</h2>
+            <p>Transparent pricing with complimentary herbal welcome drink, steam bath, and shower access.</p>
+        </div>
+        <div class="packages-grid">
+            <div class="package-card">
+                <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" alt="Aromatherapy Massage" class="package-img">
+                <div class="package-body">
+                    <h3>Aromatherapy Stress Melt</h3>
+                    <span class="duration">60 Mins • Full Body + Steam</span>
+                    <p>Gentle rhythmic strokes using warm lavender and eucalyptus essential oils to calm the mind and improve sleep.</p>
+                    <div class="price-box">
+                        <span class="price-new">₹1,499</span>
+                        <span class="price-old">₹2,000</span>
+                    </div>
+                    <a href="#book" onclick="selectPackage('Aromatherapy Stress Melt - ₹1,499')" class="btn-book-card">Select Package</a>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <span class="popular-tag">Most Popular</span>
+                <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" alt="Deep Tissue Massage" class="package-img">
+                <div class="package-body">
+                    <h3>Deep Tissue Pain Relief</h3>
+                    <span class="duration">75 Mins • Neck, Back & Full Body</span>
+                    <p>Firm pressure therapy targeting chronic muscle knots, stiffness, and sports or work-related body soreness.</p>
+                    <div class="price-box">
+                        <span class="price-new">₹1,899</span>
+                        <span class="price-old">₹2,500</span>
+                    </div>
+                    <a href="#book" onclick="selectPackage('Deep Tissue Pain Relief - ₹1,899')" class="btn-book-card">Select Package</a>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Ayurvedic Glow Ritual" class="package-img">
+                <div class="package-body">
+                    <h3>Royal Ayurvedic & Glow Ritual</h3>
+                    <span class="duration">90 Mins • Abhyanga + Herbal Scrub</span>
+                    <p>Traditional warm medicated oil massage followed by an organic sandalwood & turmeric body polish for glowing skin.</p>
+                    <div class="price-box">
+                        <span class="price-new">₹2,399</span>
+                        <span class="price-old">₹3,200</span>
+                    </div>
+                    <a href="#book" onclick="selectPackage('Royal Ayurvedic & Glow Ritual - ₹2,399')" class="btn-book-card">Select Package</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <div class="section-title">
+            <h2>Loved by Our Guests</h2>
+            <p>Rated 4.9/5 across 350+ verified wellness sessions.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"My shoulder and lower back pain vanished after one 75-minute Deep Tissue session. Spotlessly clean rooms and very professional therapists!"</p>
+                <div class="client-name">— Priya R., IT Professional</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"The Royal Ayurvedic Ritual left my skin glowing and gave me the best night's sleep I've had in months. Worth every rupee."</p>
+                <div class="client-name">— Kavitha M., Entrepreneur</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Calm ambience, soothing aroma, and zero pushy upselling. Easily my go-to weekend retreat to recharge."</p>
+                <div class="client-name">— Karthik S., Architect</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="book" class="booking-section">
+        <div class="booking-container">
+            <h2>Reserve Your Relaxation Slot</h2>
+            <p>Instant confirmation on WhatsApp • Open Daily 10:00 AM – 8:30 PM</p>
+            <form id="bookingForm" onsubmit="sendWhatsAppBooking(event)">
+                <div class="form-group">
+                    <label for="guestName">Your Name</label>
+                    <input type="text" id="guestName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="packageSelect">Choose Spa Package</label>
+                    <select id="packageSelect">
+                        <option value="Aromatherapy Stress Melt - ₹1,499">Aromatherapy Stress Melt (60 Mins) - ₹1,499</option>
+                        <option value="Deep Tissue Pain Relief - ₹1,899" selected>Deep Tissue Pain Relief (75 Mins) - ₹1,899</option>
+                        <option value="Royal Ayurvedic & Glow Ritual - ₹2,399">Royal Ayurvedic & Glow Ritual (90 Mins) - ₹2,399</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="visitDate">Preferred Date & Time</label>
+                    <input type="text" id="visitDate" placeholder="e.g., Saturday, 4:00 PM" required>
+                </div>
+                <button type="submit" class="btn-submit">Confirm Booking via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Serene Lotus Spa & Wellness</strong></p>
+        <p>12, Greenways Avenue, Anna Nagar, Chennai • Call / WhatsApp: +91 98765 43210</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.8;">© 2026 Serene Lotus Spa. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function selectPackage(pkgName) {
+            const select = document.getElementById('packageSelect');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === pkgName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        function sendWhatsAppBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const pkg = document.getElementById('packageSelect').value;
+            const date = document.getElementById('visitDate').value.trim();
+            const phone = "919876543210"; // Replace with actual spa WhatsApp number
+
+            const message = `Hello Serene Lotus Spa! I would like to book an appointment:%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Package:* ${encodeURIComponent(pkg)}%0A*Preferred Slot:* ${encodeURIComponent(date)}`;
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
