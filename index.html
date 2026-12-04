@@ -1,735 +1,575 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NammaWeb Studio — 3D Websites, Seller Pages, Business Apps &amp; Kids Learning Apps</title>
-  <meta name="description" content="Get your business online at minimum price! NammaWeb Studio builds mobile-friendly websites, 3D seller pages, custom booking apps, and interactive kids learning apps starting at Rs. 2,999/-. Call or WhatsApp Uma at 8680050111." />
-  <link rel="icon" type="image/jpeg" href="assets/nammaweb-logo.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serene Lotus Spa & Wellness | Chennai</title>
+    <style>
+        :root {
+            --primary: #2d5a4c;
+            --primary-dark: #1e3f35;
+            --accent: #c59b6d;
+            --bg-light: #f9f7f3;
+            --bg-white: #ffffff;
+            --text-dark: #2c3531;
+            --text-muted: #636e6a;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #1ebe5d;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--bg-white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .btn-nav {
+            background-color: var(--primary);
+            color: #fff !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+        }
+        .btn-nav:hover {
+            background-color: var(--primary-dark);
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 63, 53, 0.78), rgba(30, 63, 53, 0.78)), 
+                        url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 6rem 5%;
+        }
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #fff;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            color: #e8ecea;
+        }
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: #fff;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background-color: #b08659;
+            transform: translateY(-2px);
+        }
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: #fff;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-dark);
+            transform: translateY(-2px);
+        }
+        /* Section Common */
+        section {
+            padding: 4.5rem 5%;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .benefit-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            text-align: center;
+            border-top: 4px solid var(--accent);
+            transition: transform 0.3s;
+        }
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+        .benefit-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        /* Packages / Services */
+        .packages-section {
+            background-color: var(--bg-white);
+        }
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .package-card {
+            background: var(--bg-light);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .popular-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .package-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .package-body {
+            padding: 1.8rem;
+        }
+        .package-body h3 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin-bottom: 0.4rem;
+        }
+        .duration {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+        .package-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+        .price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+        .price-new {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .price-old {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+        }
+        .btn-book-card {
+            display: block;
+            text-align: center;
+            background-color: var(--primary);
+            color: #fff;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn-book-card:hover {
+            background-color: var(--primary-dark);
+        }
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .testimonial-card {
+            background: var(--bg-white);
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+        .stars {
+            color: #f5b301;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        .client-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+        /* Booking Form Section */
+        .booking-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+        }
+        .booking-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .booking-container h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container p {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #d1d8d5;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: var(--whatsapp);
+            color: #fff;
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: var(--whatsapp-dark);
+        }
+        /* Footer */
+        footer {
+            background-color: #162e27;
+            color: #cfd8d5;
+            text-align: center;
+            padding: 2.5rem 5%;
+            font-size: 0.9rem;
+        }
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav a:not(.btn-nav) { display: none; }
+        }
+    </style>
 </head>
 <body>
-  <!-- Top Offer Ribbon -->
-  <div class="offer-ribbon">
-    <span class="ribbon-badge">BEST VALUE</span>
-    <span>Website &amp; Seller Page from <strong>Rs. 2,999/-</strong> &bull; Custom Business Apps from <strong>Rs. 4,999/-</strong> &bull; Call / WhatsApp: <a href="tel:+918680050111">8680050111</a></span>
-  </div>
 
-  <!-- Sticky Navigation -->
-  <header class="site-header" id="top">
-    <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="NammaWeb Studio Home">
-        <span class="brand-logo-wrap">
-          <img src="assets/nammaweb-logo.jpg" alt="NammaWeb Studio Logo" width="44" height="44" />
-        </span>
-        <span class="brand-text">
-          <strong>NammaWeb Studio</strong>
-          <small>Websites &bull; Apps &bull; Digital Store</small>
-        </span>
-      </a>
+    <header>
+        <div class="logo">Serene <span>Lotus</span> Spa</div>
+        <nav>
+            <a href="#benefits">Benefits</a>
+            <a href="#packages">Packages</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#book" class="btn-nav">Book Now</a>
+        </nav>
+    </header>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#packages">Packages</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#industries">Industries</a>
-        <a href="#how-it-works">Process</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn-whatsapp btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20would%20like%20to%20build%20a%20website%20or%20app%20with%20NammaWeb%20Studio." target="_blank" rel="noopener">
-          WhatsApp Now
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- 3D Interactive Hero Section -->
     <section class="hero">
-      <div class="hero-bg-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            NammaWeb Studio &bull; Crafted by Uma &bull; Chennai &amp; Pan-India
-          </div>
-          <h1>
-            Your Business Online &mdash;
-            <span class="gradient-text">At Minimum Price.</span>
-          </h1>
-          <p class="hero-sub">
-            High-converting <strong>3D Websites, Seller Pages, Custom Business Apps</strong> (shops, salons, spas, restaurants, boutiques) and <strong>Offline Kids Learning Apps</strong> &mdash; live in <strong>7&ndash;10 days</strong> with zero hidden fees.
-          </p>
-
-          <div class="hero-cta-row">
-            <a class="btn btn-whatsapp btn-lg" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20want%20to%20get%20my%20business%20online%20with%20NammaWeb%20Studio!" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.49 15.22L2 22l4.93-1.49A9.97 9.97 0 1 0 12.03 2Zm5.8 14.13c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.32.38-.45.51-.15.15-.3.31-.13.61.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.08.13.08.73-.16 1.41Z"/></svg>
-              Chat on WhatsApp (8680050111)
-            </a>
-            <a class="btn btn-outline-light btn-lg" href="#portfolio">
-              Explore Live Work
-            </a>
-          </div>
-
-          <div class="hero-contact-strip">
-            <a href="tel:+918680050111">&#128222; +91 86800 50111</a>
-            <a href="mailto:umasoundararajan0@gmail.com">&#9993;&#65039; umasoundararajan0@gmail.com</a>
-            <span>&#128248; @ebook_1410</span>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="metric-box">
-              <strong>Rs. 2,999/-</strong>
-              <span>Starter Seller Page</span>
-            </div>
-            <div class="metric-box">
-              <strong>14+ Live</strong>
-              <span>Apps &amp; Sites Built</span>
-            </div>
-            <div class="metric-box">
-              <strong>7&ndash;10 Days</strong>
-              <span>Fast Turnaround</span>
-            </div>
-          </div>
+        <span class="hero-badge">First-Time Visitor Offer: Flat 25% OFF</span>
+        <h1>Restore Your Body, Calm Your Mind & Rejuvenate Your Spirit</h1>
+        <p>Escape daily stress with authentic Ayurvedic, Aromatherapy, and Deep Tissue wellness rituals crafted by certified therapists.</p>
+        <div class="cta-group">
+            <a href="#packages" class="btn-primary">Explore Spa Packages</a>
+            <a href="https://wa.me/919876543210?text=Hi%20Serene%20Lotus%20Spa!%20I%20would%20like%20to%20claim%20the%2025%25%20off%20welcome%20offer%20and%20book%20a%20session." target="_blank" class="btn-whatsapp">Book via WhatsApp</a>
         </div>
+    </section>
 
-        <!-- Real-Time 3D WebGL + Interactive Device Showcase -->
-        <div class="hero-3d-stage" id="hero3dStage">
-          <canvas id="hero3dCanvas" aria-label="Interactive 3D NammaWeb Studio geometric showcase"></canvas>
-
-          <div class="floating-preview tilt-card" data-tilt>
-            <div class="preview-top">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <span class="preview-url">nammaweb.studio</span>
-              <span class="badge-live">3D LIVE</span>
+    <section id="benefits">
+        <div class="section-title">
+            <h2>Why Regular Spa Therapy Transforms Your Health</h2>
+            <p>More than luxury—science-backed wellness benefits for busy professionals, homemakers, and active lifestyles.</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🧘‍♀️</div>
+                <h3>Deep Stress & Anxiety Relief</h3>
+                <p>Lowers cortisol levels and triggers endorphins, helping you unwind from work fatigue and mental burnout.</p>
             </div>
-            <div class="preview-body">
-              <div class="preview-logo-row">
-                <img src="assets/nammaweb-logo.jpg" alt="NammaWeb Studio badge" width="38" height="38" />
-                <div>
-                  <strong>Save 80%+ vs Agency Rates</strong>
-                  <small>No Hidden Fees &bull; Support Included</small>
+            <div class="benefit-card">
+                <div class="benefit-icon">💆‍♂️</div>
+                <h3>Muscle Pain & Tension Release</h3>
+                <p>Targeted deep-tissue techniques ease stiff shoulders, lower back aches, and posture strain from long desk hours.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">✨</div>
+                <h3>Radiant Skin & Detoxification</h3>
+                <p>Natural herbal oils, steam therapy, and exfoliation unclog pores, boost blood flow, and restore a healthy glow.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">😴</div>
+                <h3>Restorative, Deeper Sleep</h3>
+                <p>Calms your nervous system and balances circadian rhythms so you wake up refreshed and energized.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💓</div>
+                <h3>Improved Blood Circulation</h3>
+                <p>Stimulates lymphatic drainage and oxygen delivery throughout the body, boosting immunity and recovery.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌿</div>
+                <h3>100% Pure Herbal & Essential Oils</h3>
+                <p>Chemical-free, skin-safe Ayurvedic extracts and cold-pressed aromatherapy blends tailored to your body type.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages" class="packages-section">
+        <div class="section-title">
+            <h2>Signature Spa & Wellness Packages</h2>
+            <p>Transparent pricing with complimentary herbal welcome drink, steam bath, and shower access.</p>
+        </div>
+        <div class="packages-grid">
+            <div class="package-card">
+                <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" alt="Aromatherapy Massage" class="package-img">
+                <div class="package-body">
+                    <h3>Aromatherapy Stress Melt</h3>
+                    <span class="duration">60 Mins • Full Body + Steam</span>
+                    <p>Gentle rhythmic strokes using warm lavender and eucalyptus essential oils to calm the mind and improve sleep.</p>
+                    <div class="price-box">
+                        <span class="price-new">₹1,499</span>
+                        <span class="price-old">₹2,000</span>
+                    </div>
+                    <a href="#book" onclick="selectPackage('Aromatherapy Stress Melt - ₹1,499')" class="btn-book-card">Select Package</a>
                 </div>
-              </div>
-              <div class="preview-price-compare">
-                <div class="old-rate">
-                  <span>Market Rate</span>
-                  <s>Rs. 15,000 &ndash; 50,000</s>
+            </div>
+
+            <div class="package-card">
+                <span class="popular-tag">Most Popular</span>
+                <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" alt="Deep Tissue Massage" class="package-img">
+                <div class="package-body">
+                    <h3>Deep Tissue Pain Relief</h3>
+                    <span class="duration">75 Mins • Neck, Back & Full Body</span>
+                    <p>Firm pressure therapy targeting chronic muscle knots, stiffness, and sports or work-related body soreness.</p>
+                    <div class="price-box">
+                        <span class="price-new">₹1,899</span>
+                        <span class="price-old">₹2,500</span>
+                    </div>
+                    <a href="#book" onclick="selectPackage('Deep Tissue Pain Relief - ₹1,899')" class="btn-book-card">Select Package</a>
                 </div>
-                <div class="new-rate">
-                  <span>Our Price</span>
-                  <strong>Rs. 2,999/-</strong>
+            </div>
+
+            <div class="package-card">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Ayurvedic Glow Ritual" class="package-img">
+                <div class="package-body">
+                    <h3>Royal Ayurvedic & Glow Ritual</h3>
+                    <span class="duration">90 Mins • Abhyanga + Herbal Scrub</span>
+                    <p>Traditional warm medicated oil massage followed by an organic sandalwood & turmeric body polish for glowing skin.</p>
+                    <div class="price-box">
+                        <span class="price-new">₹2,399</span>
+                        <span class="price-old">₹3,200</span>
+                    </div>
+                    <a href="#book" onclick="selectPackage('Royal Ayurvedic & Glow Ritual - ₹2,399')" class="btn-book-card">Select Package</a>
                 </div>
-              </div>
-              <div class="preview-chips">
-                <span>&#128241; Mobile Friendly</span>
-                <span>&#128172; WhatsApp Orders</span>
-                <span>&#128205; Google Maps</span>
-                <span>&#9889; Fast Delivery</span>
-              </div>
             </div>
-          </div>
-
-          <div class="stage-hint">Move cursor or drag to rotate 3D scene</div>
         </div>
-      </div>
-
-      <!-- Trust Feature Strip -->
-      <div class="container">
-        <div class="trust-strip">
-          <div class="trust-item">
-            <span class="trust-icon">&#128241;</span>
-            <div>
-              <strong>Mobile-Friendly Design</strong>
-              <small>Looks crisp on phones, tablets &amp; desktops</small>
-            </div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon">&#128172;</span>
-            <div>
-              <strong>WhatsApp Order &amp; Booking</strong>
-              <small>Direct customer leads straight to your phone</small>
-            </div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon">&#128205;</span>
-            <div>
-              <strong>Google Map &amp; Contact</strong>
-              <small>Customers find &amp; call your store easily</small>
-            </div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon">&#9889;</span>
-            <div>
-              <strong>Fast 7&ndash;10 Day Delivery</strong>
-              <small>Quick setup with ongoing support included</small>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- Packages & Market Rate Comparison -->
-    <section class="section section-light" id="packages">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Transparent Pricing</span>
-          <h2>Simple Packages Built for Small Businesses</h2>
-          <p>Compare typical agency rates against NammaWeb Studio pricing &mdash; save 80%+ with zero hidden fees.</p>
+    <section id="reviews">
+        <div class="section-title">
+            <h2>Loved by Our Guests</h2>
+            <p>Rated 4.9/5 across 350+ verified wellness sessions.</p>
         </div>
-
-        <div class="pricing-grid">
-          <!-- Starter Package -->
-          <article class="price-card tilt-card" data-tilt>
-            <div class="price-card-head">
-              <span class="plan-tag">Website &bull; Seller Page</span>
-              <h3>Starter Seller Page</h3>
-              <p class="market-strike">Market Rate: <s>Rs. 15,000 &ndash; Rs. 50,000</s></p>
-              <div class="price-value">
-                <span class="currency">Rs.</span>2,999<span class="suffix">/- Only</span>
-              </div>
-              <p class="plan-note">*Lowest price. No hidden fees.</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"My shoulder and lower back pain vanished after one 75-minute Deep Tissue session. Spotlessly clean rooms and very professional therapists!"</p>
+                <div class="client-name">— Priya R., IT Professional</div>
             </div>
-            <ul class="plan-features">
-              <li>&#10004; Mobile-friendly responsive design</li>
-              <li>&#10004; Product / service listing cards</li>
-              <li>&#10004; Direct WhatsApp Order button</li>
-              <li>&#10004; Google Map &amp; contact section</li>
-              <li>&#10004; Fast setup &amp; launch support</li>
-            </ul>
-            <a class="btn btn-primary btn-block" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20want%20to%20book%20the%20Starter%20Seller%20Page%20(Rs.%202%2C999%2F-)%20for%20my%20business." target="_blank" rel="noopener">
-              Start at Rs. 2,999/-
-            </a>
-          </article>
-
-          <!-- Pro App Package (Featured) -->
-          <article class="price-card price-card-featured tilt-card" data-tilt>
-            <div class="featured-ribbon">MOST POPULAR &bull; SAVE 80%+</div>
-            <div class="price-card-head">
-              <span class="plan-tag">Custom App &amp; Pro Website</span>
-              <h3>Business Growth App</h3>
-              <p class="market-strike">Typical Agency Rate: <s>Rs. 25,000+</s></p>
-              <div class="price-value">
-                <span class="currency">Rs.</span>4,999<span class="suffix">/-</span>
-              </div>
-              <p class="plan-note">Ideal for spas, salons, boutiques &amp; restaurants</p>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"The Royal Ayurvedic Ritual left my skin glowing and gave me the best night's sleep I've had in months. Worth every rupee."</p>
+                <div class="client-name">— Kavitha M., Entrepreneur</div>
             </div>
-            <ul class="plan-features">
-              <li>&#10004; Custom design tailored to your brand</li>
-              <li>&#10004; 3D interactive hero &amp; showcase cards</li>
-              <li>&#10004; Direct WhatsApp booking / inquiry flow</li>
-              <li>&#10004; Google Map integration &amp; menu/services</li>
-              <li>&#10004; Live in 7&ndash;10 days + ongoing support</li>
-            </ul>
-            <a class="btn btn-whatsapp btn-block" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20want%20to%20order%20the%20Business%20Growth%20App%20%2F%20Pro%20Website%20(Rs.%204%2C999%2F-)." target="_blank" rel="noopener">
-              Book Pro Package on WhatsApp
-            </a>
-          </article>
-
-          <!-- Custom eCommerce / School Portal -->
-          <article class="price-card tilt-card" data-tilt>
-            <div class="price-card-head">
-              <span class="plan-tag">Online Store &bull; School PWA</span>
-              <h3>eCommerce &amp; Custom Portals</h3>
-              <p class="market-strike">Market Rate: <s>Rs. 50,000 &ndash; Rs. 2,00,000+</s></p>
-              <div class="price-value custom-val">
-                Custom Quote
-              </div>
-              <p class="plan-note">For full product catalogs, Razorpay &amp; offline PWAs</p>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Calm ambience, soothing aroma, and zero pushy upselling. Easily my go-to weekend retreat to recharge."</p>
+                <div class="client-name">— Karthik S., Architect</div>
             </div>
-            <ul class="plan-features">
-              <li>&#10004; Multi-category store or learning app</li>
-              <li>&#10004; Razorpay payment link &amp; unlock-code ready</li>
-              <li>&#10004; Offline PWA support (works while travelling)</li>
-              <li>&#10004; Custom school / coaching / brand features</li>
-              <li>&#10004; Dedicated support &amp; training</li>
-            </ul>
-            <a class="btn btn-dark btn-block" href="#contact">
-              Request Custom Quote
-            </a>
-          </article>
         </div>
-      </div>
     </section>
 
-    <!-- Live Portfolio & Digital Products Store -->
-    <section class="section section-surface" id="portfolio">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Live Work &amp; Digital Store</span>
-          <h2>Projects Built &amp; Ready-to-Buy Digital Products</h2>
-          <p>Explore live client seller pages, offline-friendly kids learning apps, and interactive e-books built by Uma.</p>
+    <section id="book" class="booking-section">
+        <div class="booking-container">
+            <h2>Reserve Your Relaxation Slot</h2>
+            <p>Instant confirmation on WhatsApp • Open Daily 10:00 AM – 8:30 PM</p>
+            <form id="bookingForm" onsubmit="sendWhatsAppBooking(event)">
+                <div class="form-group">
+                    <label for="guestName">Your Name</label>
+                    <input type="text" id="guestName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="packageSelect">Choose Spa Package</label>
+                    <select id="packageSelect">
+                        <option value="Aromatherapy Stress Melt - ₹1,499">Aromatherapy Stress Melt (60 Mins) - ₹1,499</option>
+                        <option value="Deep Tissue Pain Relief - ₹1,899" selected>Deep Tissue Pain Relief (75 Mins) - ₹1,899</option>
+                        <option value="Royal Ayurvedic & Glow Ritual - ₹2,399">Royal Ayurvedic & Glow Ritual (90 Mins) - ₹2,399</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="visitDate">Preferred Date & Time</label>
+                    <input type="text" id="visitDate" placeholder="e.g., Saturday, 4:00 PM" required>
+                </div>
+                <button type="submit" class="btn-submit">Confirm Booking via WhatsApp</button>
+            </form>
         </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filter portfolio items">
-          <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All Projects (13)</button>
-          <button class="filter-btn" type="button" data-filter="seller" role="tab" aria-selected="false">Business Seller Pages (4)</button>
-          <button class="filter-btn" type="button" data-filter="apps" role="tab" aria-selected="false">Learning Apps &amp; PWAs (5)</button>
-          <button class="filter-btn" type="button" data-filter="ebooks" role="tab" aria-selected="false">E-Books &amp; Kits (4)</button>
-        </div>
-
-        <div class="portfolio-grid" id="portfolioGrid">
-          <!-- Business Seller Pages -->
-          <article class="work-card tilt-card" data-category="seller" data-tilt>
-            <div class="work-banner banner-restaurant">
-              <span class="work-cat">Seller Page Demo</span>
-              <span class="work-price">Custom Site</span>
-              <div class="work-emoji" aria-hidden="true">&#127858;</div>
-            </div>
-            <div class="work-body">
-              <h3>Kudil Restaurant &mdash; Coastal Dining</h3>
-              <p>Authentic South Indian coastal dining showcase (ECR, Chennai) with menu highlights, table reservation, and WhatsApp ordering.</p>
-              <div class="work-tags">
-                <span>Restaurant</span><span>Menu Showcase</span><span>WhatsApp Order</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-primary btn-sm" href="demos/kudil-restaurant/index.html" target="_blank" rel="noopener">Live Preview</a>
-                <a class="btn btn-ghost btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20liked%20the%20Kudil%20Restaurant%20seller%20page%20demo%20and%20want%20something%20similar." target="_blank" rel="noopener">Build Similar</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="seller" data-tilt>
-            <div class="work-banner banner-spa">
-              <span class="work-cat">Seller Page Demo</span>
-              <span class="work-price">Custom Site</span>
-              <div class="work-emoji" aria-hidden="true">&#129496;</div>
-            </div>
-            <div class="work-body">
-              <h3>Serene Lotus Spa &amp; Wellness</h3>
-              <p>Luxury wellness &amp; spa booking page for Chennai clients featuring therapy packages, pricing cards, and direct WhatsApp slot booking.</p>
-              <div class="work-tags">
-                <span>Spa &amp; Salon</span><span>Booking Flow</span><span>Mobile First</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-primary btn-sm" href="demos/serene-lotus-spa/index.html" target="_blank" rel="noopener">Live Preview</a>
-                <a class="btn btn-ghost btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20liked%20the%20Serene%20Lotus%20Spa%20seller%20page%20demo%20and%20want%20one%20for%20my%20business." target="_blank" rel="noopener">Build Similar</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="seller" data-tilt>
-            <div class="work-banner banner-store">
-              <span class="work-cat">Live Storefront</span>
-              <span class="work-price">Netlify Live</span>
-              <div class="work-emoji" aria-hidden="true">&#128218;</div>
-            </div>
-            <div class="work-body">
-              <h3>Little Learners Activity Book Store</h3>
-              <p>Complete digital storefront selling interactive kids books with Razorpay checkout, bundle offers (&#8377;456), and WhatsApp delivery.</p>
-              <div class="work-tags">
-                <span>Digital Store</span><span>Razorpay</span><span>Bundle Pricing</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-primary btn-sm" href="https://ebookstore1410.netlify.app" target="_blank" rel="noopener">Visit Live Site</a>
-                <a class="btn btn-ghost btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20saw%20ebookstore1410.netlify.app%20and%20want%20a%20digital%20seller%20page%20like%20that." target="_blank" rel="noopener">Build Similar</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="seller" data-tilt>
-            <div class="work-banner banner-showcase">
-              <span class="work-cat">Live Seller Page</span>
-              <span class="work-price">Netlify Live</span>
-              <div class="work-emoji" aria-hidden="true">&#10024;</div>
-            </div>
-            <div class="work-body">
-              <h3>Custom Client Seller Showcase</h3>
-              <p>Fast, responsive web showcase deployed live on Netlify to turn social media visitors into direct WhatsApp inquiries.</p>
-              <div class="work-tags">
-                <span>Landing Page</span><span>Fast Load</span><span>Lead Capture</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-primary btn-sm" href="https://visionary-sunshine-7a767c.netlify.app" target="_blank" rel="noopener">Visit Live Site</a>
-                <a class="btn btn-ghost btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20want%20a%20custom%20seller%20page%20like%20your%20live%20showcase." target="_blank" rel="noopener">Build Similar</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Kids & School Learning Apps -->
-          <article class="work-card tilt-card" data-category="apps" data-tilt>
-            <div class="work-banner banner-class3">
-              <span class="work-cat">Offline PWA App</span>
-              <span class="work-price">&#8377;299</span>
-              <div class="work-emoji" aria-hidden="true">&#127891;</div>
-            </div>
-            <div class="work-body">
-              <h3>Class 3 Champs Learning App</h3>
-              <p>Travel-friendly offline PWA with 25 chapters across Class 3 subjects (including Tamil). Free sample chapters + unlock code for full access.</p>
-              <div class="work-tags">
-                <span>25 Chapters</span><span>Works Offline</span><span>School &amp; Parents</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-primary btn-sm" href="https://class3app.netlify.app" target="_blank" rel="noopener">Try Live App</a>
-                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20want%20to%20buy%20the%20Class%203%20Champs%20App%20(Rs.%20299)." target="_blank" rel="noopener">Buy &#8377;299</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="apps" data-tilt>
-            <div class="work-banner banner-little">
-              <span class="work-cat">Offline PWA App</span>
-              <span class="work-price">&#8377;149</span>
-              <div class="work-emoji" aria-hidden="true">&#129513;</div>
-            </div>
-            <div class="work-body">
-              <h3>Little Learners Play App</h3>
-              <p>Interactive travel-friendly kids activity app (ABCs, numbers &amp; mini-games) that works without internet once installed on phone or tablet.</p>
-              <div class="work-tags">
-                <span>Ages 3&ndash;7</span><span>Offline Ready</span><span>Zero Ads</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-primary btn-sm" href="https://finalprojectapp.netlify.app/" target="_blank" rel="noopener">Try Live App</a>
-                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20want%20to%20buy%20the%20Little%20Learners%20Play%20App%20(Rs.%20149)." target="_blank" rel="noopener">Buy &#8377;149</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="apps" data-tilt>
-            <div class="work-banner banner-phonics">
-              <span class="work-cat">Offline PWA App</span>
-              <span class="work-price">&#8377;299</span>
-              <div class="work-emoji" aria-hidden="true">&#129436;</div>
-            </div>
-            <div class="work-body">
-              <h3>Phonics Star App</h3>
-              <p>Fun phonics &amp; sound-blending app with interactive challenges, daily practice streaks, and offline PWA support for early readers.</p>
-              <div class="work-tags">
-                <span>Phonics</span><span>Audio &amp; Games</span><span>PWA</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20please%20share%20a%20demo%20and%20buy%20details%20for%20Phonics%20Star%20App%20(Rs.%20299)." target="_blank" rel="noopener">Get App (&#8377;299)</a>
-                <a class="btn btn-ghost btn-sm" href="https://razorpay.me/@soundararajanuma" target="_blank" rel="noopener">Pay Online</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="apps" data-tilt>
-            <div class="work-banner banner-english">
-              <span class="work-cat">Offline PWA App</span>
-              <span class="work-price">&#8377;299</span>
-              <div class="work-emoji" aria-hidden="true">&#128483;&#65039;</div>
-            </div>
-            <div class="work-body">
-              <h3>Speak English Easy App</h3>
-              <p>Step-by-step spoken English practice app designed for daily conversation confidence with interactive units and unlockable lessons.</p>
-              <div class="work-tags">
-                <span>Spoken English</span><span>Daily Practice</span><span>PWA</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20please%20share%20a%20demo%20and%20buy%20details%20for%20Speak%20English%20Easy%20App%20(Rs.%20299)." target="_blank" rel="noopener">Get App (&#8377;299)</a>
-                <a class="btn btn-ghost btn-sm" href="https://razorpay.me/@soundararajanuma" target="_blank" rel="noopener">Pay Online</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="apps" data-tilt>
-            <div class="work-banner banner-terms">
-              <span class="work-cat">School Series</span>
-              <span class="work-price">Classes 2, 3 &amp; 4</span>
-              <div class="work-emoji" aria-hidden="true">&#127890;</div>
-            </div>
-            <div class="work-body">
-              <h3>Class 2, 3 &amp; 4 Learning Adventures</h3>
-              <p>Complete Term 1, 2 &amp; 3 interactive learning apps covering Tamil, English, Maths, Science &amp; Social Studies for 2026&ndash;2027.</p>
-              <div class="work-tags">
-                <span>Term 1&ndash;3</span><span>5 Subjects</span><span>Schools &amp; Tuition</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20would%20like%20to%20see%20a%20preview%20of%20your%20Class%202%2C%203%20%26%204%20Learning%20Adventure%20Apps." target="_blank" rel="noopener">Request Preview</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Interactive E-Books & Kits -->
-          <article class="work-card tilt-card" data-category="ebooks" data-tilt>
-            <div class="work-banner banner-dino">
-              <span class="work-cat">Interactive E-Book</span>
-              <span class="work-price">&#8377;99</span>
-              <div class="work-emoji" aria-hidden="true">&#129430;</div>
-            </div>
-            <div class="work-body">
-              <h3>Roar, Stomp, Color! &amp; Ocean Coloring</h3>
-              <p>40 tap-to-fill interactive dinosaur pages &amp; 40 ocean animal pages for ages 3&ndash;8. Zero mess, works on phones &amp; tablets.</p>
-              <div class="work-tags">
-                <span>40 Pages Each</span><span>Tap to Color</span><span>Bundle &#8377;456</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-primary btn-sm" href="https://coloringbookdino.netlify.app" target="_blank" rel="noopener">Dino Live</a>
-                <a class="btn btn-ghost btn-sm" href="https://coloringbookoceananimals.netlify.app" target="_blank" rel="noopener">Ocean Live</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="ebooks" data-tilt>
-            <div class="work-banner banner-numbers">
-              <span class="work-cat">Interactive E-Book</span>
-              <span class="work-price">&#8377;129</span>
-              <div class="work-emoji" aria-hidden="true">&#128290;</div>
-            </div>
-            <div class="work-body">
-              <h3>Little Learners Numbers &amp; ABC</h3>
-              <p>Count objects, trace numbers 0&ndash;10 and letters A&ndash;Z, solve early math levels, and explore Number Fun Park activities.</p>
-              <div class="work-tags">
-                <span>Ages 3&ndash;7</span><span>Tracing &amp; Audio</span><span>Bundle &#8377;456</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-primary btn-sm" href="https://littlelearnersnumbers.netlify.app" target="_blank" rel="noopener">Visit Live</a>
-                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20want%20to%20buy%20the%204-Book%20Kids%20Bundle%20(Rs.%20456)." target="_blank" rel="noopener">4-Book Bundle</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="ebooks" data-tilt>
-            <div class="work-banner banner-brain">
-              <span class="work-cat">Activity Web App</span>
-              <span class="work-price">Interactive</span>
-              <div class="work-emoji" aria-hidden="true">&#129504;</div>
-            </div>
-            <div class="work-body">
-              <h3>Brain Booster Challenge</h3>
-              <p>Engaging mission-based logic, sequence, and puzzle book web app with instant feedback and progress tracking for kids.</p>
-              <div class="work-tags">
-                <span>Brain Puzzles</span><span>Instant Feedback</span><span>Kids Friendly</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-primary btn-sm" href="https://brainbooster16.netlify.app" target="_blank" rel="noopener">Visit Live</a>
-                <a class="btn btn-ghost btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20want%20to%20know%20more%20about%20Brain%20Booster%20Challenge." target="_blank" rel="noopener">Enquire</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-card tilt-card" data-category="ebooks" data-tilt>
-            <div class="work-banner banner-starter">
-              <span class="work-cat">Canva Template Pack</span>
-              <span class="work-price">Starter Kit</span>
-              <div class="work-emoji" aria-hidden="true">&#128188;</div>
-            </div>
-            <div class="work-body">
-              <h3>Fresher Job Starter Kit</h3>
-              <p>5 editable Canva templates (3 ATS-friendly resumes for IT &amp; non-IT roles, cover letter template, and LinkedIn banner) with step-by-step PDF guide.</p>
-              <div class="work-tags">
-                <span>ATS Resumes</span><span>Canva Links</span><span>Instant PDF</span>
-              </div>
-              <div class="work-actions">
-                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20want%20to%20get%20the%20Fresher%20Job%20Starter%20Kit." target="_blank" rel="noopener">Order on WhatsApp</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
     </section>
 
-    <!-- Industry Solutions Section -->
-    <section class="section section-dark" id="industries">
-      <div class="container">
-        <div class="section-head light">
-          <span class="eyebrow">Who We Help</span>
-          <h2>Custom Solutions for Every Local Business</h2>
-          <p>Select your business type to see what your NammaWeb Studio seller page or app includes.</p>
-        </div>
+    <footer>
+        <p><strong>Serene Lotus Spa & Wellness</strong></p>
+        <p>12, Greenways Avenue, Anna Nagar, Chennai • Call / WhatsApp: +91 98765 43210</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.8;">© 2026 Serene Lotus Spa. All Rights Reserved.</p>
+    </footer>
 
-        <div class="industry-tabs" role="tablist" aria-label="Select business industry">
-          <button class="ind-tab active" type="button" data-industry="restaurants">&#127869;&#65039; Restaurants &amp; Cafes</button>
-          <button class="ind-tab" type="button" data-industry="spas">&#128134; Spas &amp; Salons</button>
-          <button class="ind-tab" type="button" data-industry="shops">&#128717;&#65039; Boutiques &amp; Shops</button>
-          <button class="ind-tab" type="button" data-industry="schools">&#127979; Schools &amp; Parents</button>
-        </div>
+    <script>
+        function selectPackage(pkgName) {
+            const select = document.getElementById('packageSelect');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === pkgName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
 
-        <div class="industry-panel" id="industryPanel">
-          <!-- Populated cleanly via JS (with default restaurant HTML pre-rendered for instant load) -->
-          <div class="ind-card">
-            <div class="ind-info">
-              <span class="ind-badge">Restaurants, Cloud Kitchens &amp; Cafes</span>
-              <h3>Turn Food Lovers Into Direct WhatsApp Orders</h3>
-              <p>Stop paying heavy aggregator commissions on repeat local orders. Showcase your signature dishes, combo deals, Google Map directions, and instant table/takeaway booking.</p>
-              <ul>
-                <li>&#10004; Categorized digital menu with prices &amp; photos</li>
-                <li>&#10004; One-tap WhatsApp table booking &amp; food orders</li>
-                <li>&#10004; Google Maps pin &amp; opening hours</li>
-              </ul>
-              <a class="btn btn-whatsapp" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20run%20a%20restaurant%2Fcafe%20and%20want%20a%20website%20or%20seller%20page." target="_blank" rel="noopener">
-                Build My Restaurant Page
-              </a>
-            </div>
-            <div class="ind-visual">
-              <div class="mini-stat">
-                <strong>Starting at Rs. 2,999/-</strong>
-                <span>Live in 7&ndash;10 Days</span>
-              </div>
-              <div class="mini-stat">
-                <strong>0% Commission</strong>
-                <span>Direct WhatsApp Orders</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        function sendWhatsAppBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const pkg = document.getElementById('packageSelect').value;
+            const date = document.getElementById('visitDate').value.trim();
+            const phone = "919876543210"; // Replace with actual spa WhatsApp number
 
-    <!-- How It Works -->
-    <section class="section section-light" id="how-it-works">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Simple 3-Step Launch</span>
-          <h2>From WhatsApp Chat to Live Website in 7&ndash;10 Days</h2>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card tilt-card" data-tilt>
-            <span class="step-num">01</span>
-            <h3>Share Your Details</h3>
-            <p>Send your business name, photos, services/prices, and phone number on WhatsApp (<strong>8680050111</strong>) or email.</p>
-          </div>
-          <div class="step-card tilt-card" data-tilt>
-            <span class="step-num">02</span>
-            <h3>Preview Your Design</h3>
-            <p>We craft a mobile-friendly, 3D-styled seller page or custom app tailored to your brand &mdash; and share a live preview link.</p>
-          </div>
-          <div class="step-card tilt-card" data-tilt>
-            <span class="step-num">03</span>
-            <h3>Go Live &amp; Get Leads</h3>
-            <p>Launch with WhatsApp ordering, Google Maps, and ongoing support &mdash; ready to share on Instagram, Facebook, and WhatsApp.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive WhatsApp Quote Builder & Contact -->
-    <section class="section section-surface" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <span class="eyebrow">Let&rsquo;s Build Together</span>
-          <h2>Get Your Business Online Today</h2>
-          <p>Fill out this quick selector to send a ready-made inquiry directly to Uma on WhatsApp or Email &mdash; no complicated forms.</p>
-
-          <div class="contact-cards">
-            <a class="c-card" href="https://wa.me/918680050111" target="_blank" rel="noopener">
-              <span class="c-icon">&#128172;</span>
-              <div>
-                <small>Call / WhatsApp</small>
-                <strong>+91 86800 50111</strong>
-              </div>
-            </a>
-            <a class="c-card" href="mailto:umasoundararajan0@gmail.com">
-              <span class="c-icon">&#9993;&#65039;</span>
-              <div>
-                <small>Email Uma</small>
-                <strong>umasoundararajan0@gmail.com</strong>
-              </div>
-            </a>
-            <div class="c-card">
-              <span class="c-icon">&#128248;</span>
-              <div>
-                <small>Instagram</small>
-                <strong>@ebook_1410</strong>
-              </div>
-            </div>
-            <a class="c-card" href="https://razorpay.me/@soundararajanuma" target="_blank" rel="noopener">
-              <span class="c-icon">&#128179;</span>
-              <div>
-                <small>Quick Payment Link</small>
-                <strong>razorpay.me/@soundararajanuma</strong>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <form class="quote-form" id="quoteForm">
-          <h3>Quick WhatsApp &amp; Email Quote Builder</h3>
-
-          <label for="custName">Your Name</label>
-          <input id="custName" name="custName" type="text" placeholder="e.g., Priya / Karthik" required />
-
-          <label for="bizName">Business or School Name</label>
-          <input id="bizName" name="bizName" type="text" placeholder="e.g., Lakshmi Boutique / Kids Tuition" />
-
-          <label for="needSelect">What Do You Need?</label>
-          <select id="needSelect" name="needSelect">
-            <option value="Starter Seller Page / Website (Rs. 2,999/-)">Starter Seller Page / Website (Rs. 2,999/-)</option>
-            <option value="Business Growth App / Pro Website (Rs. 4,999/-)">Business Growth App / Pro Website (Rs. 4,999/-)</option>
-            <option value="Custom eCommerce Store / School Portal">Custom eCommerce Store / School Portal</option>
-            <option value="Kids Learning App (Class 3 Champs / Little Learners / Phonics / Spoken English)">Kids Learning App (Class 2&ndash;4 / Phonics / Spoken English)</option>
-            <option value="Interactive E-Books Bundle (Rs. 456) / Fresher Job Starter Kit">Interactive E-Books Bundle (Rs. 456) / Job Starter Kit</option>
-          </select>
-
-          <label for="custNotes">Message / Requirements (Optional)</label>
-          <textarea id="custNotes" name="custNotes" rows="3" placeholder="Tell us about your shop, services, or which app/book you want..."></textarea>
-
-          <div class="form-actions">
-            <button class="btn btn-whatsapp btn-lg" type="submit">
-              Send on WhatsApp
-            </button>
-            <button class="btn btn-outline-dark btn-lg" type="button" id="emailQuoteBtn">
-              Send via Email
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section section-light" id="faq">
-      <div class="container faq-wrap">
-        <div class="section-head">
-          <span class="eyebrow">Questions Answered</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
-
-        <div class="faq-list">
-          <details open>
-            <summary>Why are NammaWeb Studio prices so much lower than typical agency rates?</summary>
-            <p>We focus specifically on small businesses, local shops, schools, and creators using lean, modern web templates and reusable app architectures &mdash; so you get a fast, custom-branded result from Rs. 2,999/- without agency overhead or hidden fees.</p>
-          </details>
-          <details>
-            <summary>How long does it take to launch my website or seller page?</summary>
-            <p>Starter seller pages launch quickly once your details and images are ready, and custom business apps/websites typically go live within <strong>7&ndash;10 days</strong>.</p>
-          </details>
-          <details>
-            <summary>Do your kids learning apps require internet while travelling?</summary>
-            <p>No! Our PWA learning apps (like <em>Class 3 Champs</em>, <em>Little Learners Play</em>, <em>Phonics Star</em>, and <em>Speak English Easy</em>) support offline usage once opened/installed on your phone or tablet, with free sample activities and lifetime device unlock codes.</p>
-          </details>
-          <details>
-            <summary>How do I buy a digital product or start my business website?</summary>
-            <p>Simply tap any <strong>WhatsApp</strong> button to message Uma at <strong>+91 86800 50111</strong>, email <strong>umasoundararajan0@gmail.com</strong>, or pay directly via Razorpay and share your payment screenshot on WhatsApp for instant delivery.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/nammaweb-logo.jpg" alt="NammaWeb Studio" width="48" height="48" />
-        <div>
-          <strong>NammaWeb Studio</strong>
-          <small>Websites &bull; 3D Seller Pages &bull; Custom Apps &bull; Kids Learning Apps</small>
-        </div>
-      </div>
-      <div class="footer-links">
-        <a href="tel:+918680050111">+91 86800 50111</a>
-        <a href="mailto:umasoundararajan0@gmail.com">umasoundararajan0@gmail.com</a>
-        <a href="https://wa.me/918680050111" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-      <p class="footer-copy">&copy; 2026 NammaWeb Studio &bull; Founded by Uma. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Button -->
-  <a class="fab-whatsapp" href="https://wa.me/918680050111?text=Hi%20Uma%2C%20I%20visited%20NammaWeb%20Studio%20and%20would%20like%20to%20connect!" target="_blank" rel="noopener" aria-label="Chat with Uma on WhatsApp">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.49 15.22L2 22l4.93-1.49A9.97 9.97 0 1 0 12.03 2Zm5.8 14.13c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.32.38-.45.51-.15.15-.3.31-.13.61.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.08.13.08.73-.16 1.41Z"/></svg>
-    <span>WhatsApp Uma</span>
-  </a>
-
-  <!-- Three.js for real-time 3D Hero Scene (gracefully degrades if offline) -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="app.js"></script>
+            const message = `Hello Serene Lotus Spa! I would like to book an appointment:%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Package:* ${encodeURIComponent(pkg)}%0A*Preferred Slot:* ${encodeURIComponent(date)}`;
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
 </body>
 </html>
